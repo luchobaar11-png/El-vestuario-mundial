@@ -1,0 +1,152 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   EL VESTUARIO MUNDIAL — Global Styles
+   Paleta: Negro #0D0D0D · Naranja #E8470A · Blanco #FFFFFF
+   ============================================================ */
+
+:root {
+  --vm-black:       #0D0D0D;
+  --vm-dark:        #141414;
+  --vm-card:        #1A1A1A;
+  --vm-border:      #2A2A2A;
+  --vm-orange:      #E8470A;
+  --vm-orange-hov:  #FF5500;
+  --vm-orange-dk:   #C23D08;
+  --vm-white:       #FFFFFF;
+  --vm-gray:        #888888;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #0D0D0D;
+  color: #FFFFFF;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+}
+
+/* ---- Score inputs ---- */
+.score-input {
+  width: 3.5rem;
+  height: 3.5rem;
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 900;
+  background-color: #1A1A1A;
+  border: 2px solid #2A2A2A;
+  border-radius: 0.75rem;
+  color: #FFFFFF;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+.score-input::-webkit-outer-spin-button,
+.score-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.score-input:focus {
+  outline: none;
+  border-color: #E8470A;
+  box-shadow: 0 0 0 3px rgba(232,71,10,0.2);
+}
+.score-input:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.score-input.is-double {
+  border-color: #E8470A;
+  background-color: #1f0d05;
+  box-shadow: 0 0 12px rgba(232,71,10,0.25);
+}
+
+/* ---- Brand text gradient ---- */
+.text-brand {
+  background: linear-gradient(135deg, #FF5500, #E8470A);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ---- Orange glow divider ---- */
+.divider-orange {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #E8470A, transparent);
+  opacity: 0.5;
+}
+
+/* ---- Scrollbar ---- */
+::-webkit-scrollbar            { width: 5px; height: 5px; }
+::-webkit-scrollbar-track      { background: #0D0D0D; }
+::-webkit-scrollbar-thumb      { background: #2A2A2A; border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover{ background: #E8470A; }
+
+/* ---- Focus ring ---- */
+*:focus-visible {
+  outline: 2px solid #E8470A;
+  outline-offset: 2px;
+}
+
+/* ---- Selection ---- */
+::selection {
+  background-color: rgba(232, 71, 10, 0.3);
+  color: #fff;
+}
+
+/* ---- Utility classes ---- */
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  
+  .border-brand { border-color: #E8470A; }
+  .bg-brand     { background-color: #E8470A; }
+  
+  .shadow-brand {
+    box-shadow: 0 0 24px rgba(232,71,10,0.4);
+  }
+  
+  .ring-brand {
+    box-shadow: 0 0 0 2px rgba(232,71,10,0.5);
+  }
+
+  /* Input base style */
+  .input-vm {
+    width: 100%;
+    background-color: #141414;
+    border: 1.5px solid #2A2A2A;
+    border-radius: 0.75rem;
+    padding: 0.75rem 1rem;
+    color: #FFFFFF;
+    font-size: 0.875rem;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .input-vm::placeholder { color: #555555; }
+  .input-vm:focus {
+    outline: none;
+    border-color: #E8470A;
+    box-shadow: 0 0 0 3px rgba(232,71,10,0.15);
+  }
+  
+  /* Card base */
+  .card-vm {
+    background-color: #1A1A1A;
+    border: 1px solid #2A2A2A;
+    border-radius: 1rem;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.5);
+  }
+  .card-vm-hover:hover {
+    border-color: rgba(232,71,10,0.4);
+    box-shadow: 0 4px 24px rgba(232,71,10,0.1);
+  }
+}
